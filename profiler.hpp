@@ -403,7 +403,8 @@ void print_time_elapsed(uint64_t total_elapsed,
                                        static_cast<double>(timer_freq)
                                  : 0.0;
 
-  printf("    %.4g hit/s, max %.4fms/hit\n", hits_per_s, max_hit_ms);
+  if (anchor->hit_count > 1)
+    printf("    %.4g hit/s, max %.4fms/hit\n", hits_per_s, max_hit_ms);
 
   printf("\n");
 
